@@ -1,0 +1,264 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: all 0.25s ease;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- THEME TOGGLE BUTTONS WRAPPER --- */
+.theme-switcher {
+    margin-bottom: 28px;
+    display: flex;
+    gap: 14px;
+    z-index: 10;
+}
+.theme-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* --- DUAL PANEL CALCULATOR BASE --- */
+
+.calculator {
+    padding: 24px;
+    border-radius: 20px;
+    width: 450px;
+    max-width: 95vw;
+    z-index: 5;
+}
+
+#display {
+    width: 100%;
+    height: 78px;
+    padding: 12px 18px;
+    text-align: right;
+    font-size: 30px;
+    border: none;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+/* The Flexbox Wrapper containing both columns */
+.panel-wrapper {
+    display: flex;
+    gap: 14px;
+}
+
+/* Base styles for both columns */
+.math-column, .numpad-column {
+    display: grid;
+    gap: 10px;
+    flex: 1;
+}
+
+/* Layout structure for each panel */
+.math-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.numpad-column {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.math-column button,
+.numpad-column button,
+button.calc-btn,
+button.equal {
+    padding: 14px 12px;
+    font-size: 18px;
+    min-height: 58px;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button.equal {
+    grid-column: span 2;
+}
+
+/* ====================================================================
+    THEME 1: SCI-FI CYBERPUNK TERMINAL
+    ================================================================= */
+body.cyberpunk-theme {
+    background-color: #050505; 
+    font-family: 'Courier New', Courier, monospace; }
+.cyberpunk-theme .calculator {
+    background: #0d0d0d;
+    box-shadow: 0 0 20px #ff0055;
+    border: 2px solid #ff0055; }
+.cyberpunk-theme #display {
+    background-color: #000;
+    color: #00ffcc;
+    border-bottom: 2px solid #ff00cc;
+    text-shadow: 0 0 5px #00ffcc; }
+.cyberpunk-theme .theme-btn {
+    background-color: #000;
+    color: #00ffcc;
+    border-color: #00ffcc; 
+    box-shadow: 0 0 8px #00ffcc ;}
+.cyberpunk-theme button.calc-btn {
+    background: #141414;
+    color: #00ffcc;
+    border: 1px solid #333; 
+    text-shadow: 0 0 5px #00ffcc; }
+.cyberpunk-theme button.calc-btn:hover {
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 10px #00ffcc; }
+.cyberpunk-theme .math-column button {
+    color: #ff0055;
+    text-shadow: 0 0 3px #ff0055; }
+.cyberpunk-theme .math-column button:hover {
+    color: #000;
+    background: #ff0055;
+    box-shadow: 0 0 10px #ff0055; }
+.cyberpunk-theme .numpad-column button {
+    color: #00ffcc;
+    text-shadow: 0 0 3px #00ffcc; }
+.cyberpunk-theme .numpad-column button:hover {
+    color: #000;
+    background: #00ffcc;
+    box-shadow: 0 0 10px #00ffcc; }
+.calculator.cyberpunk-theme button.equal {
+    color: #ffff00;
+    text-shadow: 0 0 3px #ffff00; }
+.calculator.cyberpunk-theme button.equal:hover {
+    color: #000;
+    background: #ffff00;
+    box-shadow: 0 0 10px #ffff00; }
+
+/* ====================================================================
+    THEME 2: GLASSMORPHISM WORKSPACE
+    ================================================================= */
+body.glassmorphism-theme {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%) ; 
+    font-family: 'Segoe UI', sans-serif; }    
+.glassmorphism-theme .calculator {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    -webkit-backdrop-filter: blur(15px); }
+.glassmorphism-theme .theme-btn {
+    background: rgba(255, 255, 255, 0.4);
+    color: #4a4a4a;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(255, 255, 255, 0.6); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); }
+.glassmorphism-theme #display {
+    background: rgba(255, 255, 255, 0.4);
+    color: #2c2c2c;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05); }
+.glassmorphism-theme button.calc-btn {
+    background: rgba(255, 255, 255, 0.35);
+    color: #333;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2); }
+.glassmorphism-theme button.calc-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); } 
+.glassmorphism-theme .math-column button {
+    background: rgba(161, 196, 253, 0.4);
+    color: #2b4c7e; }
+.glassmorphism-theme .math-column button:hover {
+    background: rgba(161, 196, 253, 0.7);
+}
+.glassmorphism-theme .numpad-column button {
+    background: rgba(255, 255, 255, 0.35);
+    color: #333; }         
+.glassmorphism-theme .numpad-column button:hover {
+    background: rgba(255, 255, 255, 0.6);
+}   
+.glassmorphism-theme button.equal {
+    background: rgba(144, 238, 144, 0.5);
+    color: #1e5c1e; }
+.glassmorphism-theme button.equal:hover {
+    background: rgba(144, 238, 144, 0.8); }
+
+/* ====================================================================
+    THEME 3: MINIMALIST DARK MATTE ACCENT
+    ================================================================= */
+body.matte-theme {
+    background: #121214; 
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; }
+
+.matte-theme .theme-btn {
+    background: #1e1e24;
+    color: #a0a0a5;
+    border-color: #2a2a30; }
+
+.matte-theme .calculator {
+    background-color: #1c1c1e;
+    border: 1px solid #2c2c2e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+
+.matte-theme #display {
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: 300;
+    font-size: 36px; }
+
+/* Matte Standard Numpad keys (Dark slate gray layout grid) */
+.matte-theme button.calc-btn {
+    background-color: #2c2c2e;
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 500; }
+
+.matte-theme button.calc-btn:hover {
+    background-color: #3a3a3c; }
+
+/* Intense safety orange keys for operators & standard clear */
+.matte-theme .numpad-column button:last-child,
+.matte-theme .numpad-column button:nth-child(4),
+.matte-theme .numpad-column button:nth-child(8),
+.matte-theme .numpad-column button:nth-child(12),
+.matte-theme .math-column button:nth-child(1),
+.matte-theme .math-column button:nth-child(2) {
+  background-color: #ff9f0a;
+    color: #ffffff; }
+
+
+.matte-theme .numpad-column button:last-child:hover,
+.matte-theme .numpad-column button:nth-child(4):hover,
+.matte-theme .numpad-column button:nth-child(8):hover,
+.matte-theme .numpad-column button:nth-child(12):hover,
+.matte-theme .math-column button:nth-child(1):hover,
+.matte-theme .math-column button:nth-child(2):hover {
+    background-color: #ffb340; 
+}
+
+/* Royal purple keys for primary math functions (sin, cos, tan, log) */
+.matte-theme .math-column button {
+    background-color: #bf5af2;
+    color: #ffffff;
+    border-radius: 10px;
+}
+.matte-theme .math-column button:hover {
+    background-color: #cda2f8;
+}
+
+/* Equal sign highlighted in safety orange matching standard calculation structure */
+.matte-theme button.equal {
+    background-color: #ff9f0a;
+    color: #ffffff;
+}
+.matte-theme button.equal:hover {
+    background-color: #ffb340;
+}
